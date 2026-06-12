@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليلي الأخضر 🌿</title>
+
+<style>
+body{
+margin:0;
+font-family:Tahoma;
+background:#f4fbf4;
+}
+#quote{
+color:#1f6b42;
+font-size:20px;
+font-weight:bold;
+text-align:center;
+margin-top:15px;
+}
+
+header{
+background:linear-gradient(135deg,#2e8b57,#1f6b42);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+background:#1f6b42;
+padding:10px;
+position:sticky;
+top:0;
+}
+
+nav button{
+background:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.section{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+color:#2e8b57;
+}
+
+.box{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:8px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button.action{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#2e8b57;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:15px;
+background:#1f6b42;
+color:white;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌿   ياسمين عبدالله الحصني🌿
+دليلي الأخضر</h1>
+<p>موقع ذكي للتعرف على النباتات والعناية بها</p>
+</header>
+
+<nav>
+<button onclick="scrollToSec('plants')">🌿 النباتات</button>
+<button onclick="scrollToSec('info')">ℹ️نبدة عن الموقع</button>
+<button onclick="scrollToSec('water')">💧 الري</button>
+<button onclick="scrollToSec('tips')">💡 نصائح</button>
+<button onclick="scrollToSec('quoteSec')">💬 الاقتباسات</button>
+</nav>
+
+<!-- 🌿 النباتات -->
+<div class="section" id="plants">
+<h2>🌿 النباتات</h2>
+
+<div class="grid">
+
+<div class="card" onclick="showPlant('cactus')">
+  
+<img src="img2/IMG-20260609-WA0010.jpg"
+
+<h3>الصبار 🌵</h3>
+</div>
+
+<div class="card" onclick="showPlant('mint')">
+<img src="img2/IMG-20260610-WA0000.jpg"
+<h3>النعناع 🌿</h3>
+</div>
+
+<div class="card" onclick="showPlant('rose')">
+<img src="img2/IMG-20260610-WA0001.jpg">
+<h3>الورد 🌹</h3>
+</div>
+
+<div class="card" onclick="showPlant('basil')">
+<img src="img2/Screenshot_٢٠٢٦٠٦١٠-٠٦٢٧٢٤_Google.jpg">
+<h3>الريحان 🍃</h3>
+</div>
+
+<div class="card" onclick="showPlant('aloe')">
+<img src="img2/Screenshot_٢٠٢٦٠٦١٠-٠٦٢٨٢٨_Google.jpg">
+<h3>الألوفيرا 🌱</h3>
+</div>
+
+<div class="card" onclick="showPlant('lemon')">
+<img src="img2/Screenshot_٢٠٢٦٠٦١٠-٠٦٢٩٣٢_Google.jpg">
+<h3>الليمون 🍋</h3>
+</div>
+
+<div class="card" onclick="showPlant('jasmine')">
+<img src="img2/Screenshot_٢٠٢٦٠٦١٠-٠٦٣١٢٠_Google.jpg">
+<h3>الياسمين 🌼</h3>
+</div>
+
+<div class="card" onclick="showPlant('lavender')">
+<img src="img2/خزامى.jpg">
+<h3>الخزامى 💜</h3>
+</div>
+
+</div>
+
+<div class="box">
+<h3>📌 معلومات النبات</h3>
+<p id="plantInfo">اضغط على أي نبات</p>
+</div>
+</div>
+
+<!-- ℹ️ عن الموقع -->
+<div class="section" id="info">
+<h2>ℹ️ عن الموقع</h2>
+<div class="box">
+🌿 موقع دليلي الأخضر يساعدك تتعلم عن النباتات بطريقة سهلة وذكية.
+</div>
+</div>
+
+<!-- 💧 الري -->
+<div class="section" id="water">
+<h2>💧 حاسبة الري</h2>
+
+<div class="box">
+
+<select id="plantSelect">
+<option value="7">الصبار</option>
+<option value="3">النعناع</option>
+<option value="5">الورد</option>
+<option value="2">الريحان</option>
+<option value="10">الألوفيرا</option>
+<option value="7">الياسمين</option>
+</select>
+
+<input type="number" id="days" placeholder="كم يوم مر؟">
+
+<button class="action" onclick="checkWater()">تحقق</button>
+
+<p id="result"></p>
+
+</div>
+</div>
+
+<!-- 💡 النصائح -->
+<div class="section" id="tips">
+<h2>💡 نصائح ذكية</h2>
+
+<div class="box" id="tipBox">
+اضغط على زر للحصول على نصيحة 🌿
+<br><br>
+<button class="action" onclick="getTip()">إظهار نصيحة</button>
+<p id="tip"></p>
+</div>
+</div>
+
+<footer>
+© دليلي الأخضر ياسمين عبدالله الحصني ٢/٢
+<div class="section">
+<h2>💬 اقتباس اليوم</h2>
+
+<div class="box">
+<button class="action" onclick="getQuote()">إظهار اقتباس</button>
+<p id="quote"></p>
+</div>
+
+</div>
+</footer>
+
+<script>
+
+const quotes = [
+"كل زهرة كانت بذرة يوماً ما 🌼",
+"العناية بالنبات تعلم الصبر 🌿",
+"النباتات تضيف للحياة جمالاً وهدوءاً 🍃",
+"ازرع اليوم لتحصد الجمال غداً 🌷",
+"الطبيعة هي الفن الذي لا يشيخ 🌱"
+];
+
+function getQuote(){
+let random = quotes[Math.floor(Math.random() * quotes.length)];
+document.getElementById("quote").innerText = random;
+}
+
+const data = {
+cactus:"🌵 الصبار يتحمل الجفاف ولا يحتاج ماء كثير.",
+mint:"🌿 النعناع يحتاج ماء كل يومين تقريباً.",
+rose:"🌹 الورد يحب الشمس والري المعتدل.",
+basil:"🍃 الريحان نبات عطري جميل وسهل العناية.",
+aloe:"🌱 الألوفيرا نبات طبي يتحمل الجفاف.",
+lemon:"🍋 الليمون يحتاج شمس قوية وري منتظم.",
+jasmine:"🌼 الياسمين يعطي رائحة جميلة ويحب الشمس.",
+lavender:"💜 الخزامى نبات عطري يحب الجو الجاف."
+};
+
+const tips=[
+"لا تكثر الماء على النبات 🌿",
+"ضع النبات في مكان فيه ضوء مناسب ☀️",
+"غيّر التربة كل فترة 🪴",
+"راقب لون الأوراق لمعرفة صحة النبات 🌱",
+"بعض النباتات تموت من كثرة الماء أكثر من قلة الماء 💧"
+];
+
+function showPlant(type){
+document.getElementById("plantInfo").innerText=data[type];
+}
+
+function checkWater(){
+let required=document.getElementById("plantSelect").value;
+let days=document.getElementById("days").value;
+let result=document.getElementById("result");
+
+if(days===""){
+result.innerText="اكتبي عدد الأيام";
+return;
+}
+
+if(days>=required){
+result.innerText="💧 يحتاج ري الآن";
+}else{
+result.innerText="🌿 لا يحتاج ري حالياً";
+}
+}
+
+function scrollToSec(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function getTip(){
+let random = tips[Math.floor(Math.random()*tips.length)];
+document.getElementById("tip").innerText = "💡 " + random;}
+
+
+</script >
+</body>
+</html>
